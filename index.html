@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="60">
+<title>keepalive</title>
+<style>
+  :root {
+    --bg: #050a06;
+    --fg: #39ff6a;
+    --dim: #1d6b34;
+    --line: #123a1f;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: Menlo, Consolas, "Courier New", monospace;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 6vw 5vw;
+  }
+  .term {
+    width: 100%;
+    max-width: 640px;
+    border: 1px solid var(--line);
+    padding: 5vw 6vw;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    color: var(--dim);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .rule {
+    border: none;
+    border-top: 1px dashed var(--line);
+    margin: 4vw 0;
+  }
+  .count {
+    font-size: 22vw;
+    line-height: 1;
+    text-align: center;
+    text-shadow: 0 0 18px rgba(57, 255, 106, 0.35);
+  }
+  .label {
+    text-align: center;
+    font-size: 13px;
+    color: var(--dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 2vw;
+  }
+</style>
+</head>
+<body>
+<div class="term">
+  <div class="row"><span>keepalive.pipe</span><span id="clock">--:--:--</span></div>
+  <hr class="rule">
+  <div class="count" id="count">0</div>
+  <div class="label">refreshes served</div>
+  <hr class="rule">
+  <div class="row"><span>last hit</span><span id="last">-</span></div>
+  <div class="row"><span>next hit</span><span>~60s</span></div>
+</div>
+
+<script>
+  (function () {
+    var key = 'keepaliveRefreshCount';
+    var n = parseInt(localStorage.getItem(key), 10);
+    if (isNaN(n)) { n = 0; }
+    n += 1;
+    localStorage.setItem(key, n);
+
+    document.getElementById('count').textContent = n;
+
+    var now = new Date();
+    function two(x) { return (x < 10 ? '0' : '') + x; }
+    var stamp = two(now.getHours()) + ':' + two(now.getMinutes()) + ':' + two(now.getSeconds());
+    document.getElementById('clock').textContent = stamp;
+    document.getElementById('last').textContent = stamp;
+  })();
+</script>
+</body>
+</html>
